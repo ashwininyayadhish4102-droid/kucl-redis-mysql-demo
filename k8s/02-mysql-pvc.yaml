@@ -1,0 +1,16 @@
+# Uses the cluster's default StorageClass for dynamic provisioning.
+# If your cluster has no default StorageClass (typical bare-metal kubeadm
+# setups), replace this with a static PV/PVC pair using the hostPath or
+# NFS pattern from the KuCL storage lab -- NFS is strongly preferred here
+# since it's what let the app survive a full Deployment deletion in that
+# lab, and the same property matters for a real database.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi

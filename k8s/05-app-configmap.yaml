@@ -1,0 +1,15 @@
+# Non-secret connection info. Service DNS names ("mysql", "redis") resolve
+# automatically inside the cluster because of the Services defined above --
+# this is the same "mysql" / "redis" hostnames used in docker-compose.yml,
+# just resolved by CoreDNS instead of Compose's built-in networking.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  MYSQL_HOST: "mysql"
+  MYSQL_PORT: "3306"
+  MYSQL_DB: "kucl_app"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  APP_PORT: "8080"
